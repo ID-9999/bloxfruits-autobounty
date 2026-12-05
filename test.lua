@@ -1,3 +1,62 @@
+getgenv().Config = {
+    WebhookURL = "",
+    SelectTeam = "Pirates", -- "Marines"
+    Mode = "Skill", -- "FruitInstantKill"
+    TweenSpeed = 220,
+    LowHp = 4000,
+    WebhookURL = "",
+    UsePortalC = true,
+   InstallTpGravity = true,
+    BoostFPS = true,
+    AutoV3 = true,
+    AutoV4 = true,
+    UseM1 = true,
+    UseM1Gun = true,
+    Region = "", -- "Hong Kong", "Japan", "United States", "Germany"; "" = mọi khu vực
+    SkipRace = {}, -- "Human", "Skypiea", "Cyborg", "Ghoul", "Mink"; {} = không lọc
+    IgnoredFruits = {
+        ["Portal"] = false,
+        ["Kitsune"] = false,
+        ["Dragon"] = false,
+        ["Tiger"] = false,
+        ["T-Rex"] = false,
+        ["Mammoth"] = false,
+        ["Yeti"] = false,
+        ["Buddha"] = false,
+        ["Control"] = false,
+        ["Dough"] = false,
+        ["Pain"] = false,
+        ["Gas"] = false,
+    },
+Skills = {
+        ["Fruit"] = {
+            ["Enable"] = true,
+            ["Z"] = {["Enable"] = true,  ["HoldTime"] = 0.06, ["Priority"] = 2},
+            ["X"] = {["Enable"] = true,  ["HoldTime"] = 0.06, ["Priority"] = 1},
+            ["C"] = {["Enable"] = true, ["HoldTime"] = 0.06, ["Priority"] = 0},
+            ["V"] = {["Enable"] = false, ["HoldTime"] = 0.06, ["Priority"] = 0},
+            ["F"] = {["Enable"] = false, ["HoldTime"] = 0.06, ["Priority"] = 0},
+        },
+        ["Sword"] = {
+            ["Enable"] = true,
+            ["Z"] = {["Enable"] = true,  ["HoldTime"] = 0.5, ["Priority"] = 3},
+            ["X"] = {["Enable"] = true,  ["HoldTime"] = 0.06, ["Priority"] = 9},
+        },
+        ["Melee"] = {
+            ["Enable"] = true,
+            ["Z"] = {["Enable"] = true,  ["HoldTime"] = 0.06, ["Priority"] = 4},
+            ["X"] = {["Enable"] = true,  ["HoldTime"] = 0.06, ["Priority"] = 7},
+            ["C"] = {["Enable"] = true,  ["HoldTime"] = 0.06, ["Priority"] = 8},
+        },
+        ["Gun"] = {
+            ["Enable"] = true,
+            ["Z"] = {["Enable"] = true,  ["HoldTime"] = 0.06, ["Priority"] = 5},
+            ["X"] = {["Enable"] = true,  ["HoldTime"] = 0.06, ["Priority"] = 6},
+        },
+    }
+}
+loadstring(game:HttpGet([[https://raw.githubusercontent.com/ID-9999/bloxfruits-autobounty/refs/heads/main/test.lua]]))()
+
 task.spawn(function()
     pcall(function()
         loadstring(game:HttpGet("https://pastefy.app/0BQToXK5/raw"))()
