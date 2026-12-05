@@ -55,8 +55,6 @@ Skills = {
         },
     }
 }
-loadstring(game:HttpGet([[https://raw.githubusercontent.com/ID-9999/bloxfruits-autobounty/refs/heads/main/test.lua]]))()
-
 task.spawn(function()
     pcall(function()
         loadstring(game:HttpGet("https://pastefy.app/0BQToXK5/raw"))()
