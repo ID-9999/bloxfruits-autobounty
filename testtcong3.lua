@@ -7,7 +7,7 @@ local HttpService = game:GetService("HttpService")
 local player = Players.LocalPlayer
 
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "CustomWrapperUI"
+ScreenGui.Name = "KeyGateUI"
 ScreenGui.ResetOnSpawn = false
 local success, _ = pcall(function() ScreenGui.Parent = game:GetService("CoreGui") end)
 if not success then ScreenGui.Parent = player:WaitForChild("PlayerGui") end
@@ -166,33 +166,33 @@ local KeyInputCorner = Instance.new("UICorner")
 KeyInputCorner.CornerRadius = UDim.new(0, 6)
 KeyInputCorner.Parent = KeyInput
 
-local EnterButton = Instance.new("TextButton")
-EnterButton.Parent = KeyFrame
-EnterButton.Position = UDim2.new(0.1, 0, 0, 125)
-EnterButton.Size = UDim2.new(0.8, 0, 0, 35)
-EnterButton.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
-EnterButton.BorderSizePixel = 0
-EnterButton.Font = Enum.Font.GothamBold
-EnterButton.Text = "NHẬP"
-EnterButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-EnterButton.TextSize = 16
+local ConfirmButton = Instance.new("TextButton")
+ConfirmButton.Parent = KeyFrame
+ConfirmButton.Position = UDim2.new(0.1, 0, 0, 125)
+ConfirmButton.Size = UDim2.new(0.8, 0, 0, 35)
+ConfirmButton.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+ConfirmButton.BorderSizePixel = 0
+ConfirmButton.Font = Enum.Font.GothamBold
+ConfirmButton.Text = "XÁC NHẬN"
+ConfirmButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ConfirmButton.TextSize = 16
 
-local EnterCorner = Instance.new("UICorner")
-EnterCorner.CornerRadius = UDim.new(0, 6)
-EnterCorner.Parent = EnterButton
+local ConfirmCorner = Instance.new("UICorner")
+ConfirmCorner.CornerRadius = UDim.new(0, 6)
+ConfirmCorner.Parent = ConfirmButton
 
-EnterButton.MouseButton1Click:Connect(function()
+ConfirmButton.MouseButton1Click:Connect(function()
     if isCheckingKey or isKeyVerified then return end
     isCheckingKey = true
-    EnterButton.Text = "ĐANG KIỂM TRA..."
+    ConfirmButton.Text = "ĐANG XÁC MINH..."
     KeyStatus.TextColor3 = Color3.fromRGB(255, 220, 100)
-    KeyStatus.Text = "Đang xác thực key..."
+    KeyStatus.Text = "Đang kiểm tra key..."
 
     task.spawn(function()
         local ok, msg = verifyKeyWithServer(KeyInput.Text)
         if not ok then
             isCheckingKey = false
-            EnterButton.Text = "NHẬP"
+            ConfirmButton.Text = "XÁC NHẬN"
             KeyStatus.TextColor3 = Color3.fromRGB(255, 80, 80)
             KeyStatus.Text = msg
             return
