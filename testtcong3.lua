@@ -1,4 +1,4 @@
-local TargetURL = "https://raw.githubusercontent.com/phamcuong190420922-creator/CuongDzHub/refs/heads/main/BountyVIP.lua"
+local TargetURL = "https://raw.githubusercontent.com/ID-9999/bloxfruits-autobounty/refs/heads/main/test.lua"
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
